@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/readme-cover.webp" alt="Reddit Market Radar: a gramophone horn catching one signal" width="100%">
+</p>
+
 <div align="center">
 
 <h1>📡 Reddit Market Radar</h1>
