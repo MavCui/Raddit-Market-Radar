@@ -2,162 +2,95 @@
   <img src="./assets/readme-cover.webp" alt="Reddit Market Radar: a gramophone horn catching one signal" width="100%">
 </p>
 
-<div align="center">
+# Reddit Market Radar
 
-<h1>📡 Reddit Market Radar</h1>
+**People describe the product they wish they could buy, in public, every day. This finds the posts worth answering.**
 
-<h3>Turn Reddit noise into qualified, actionable sales & product opportunities.</h3>
+Radar collects posts from the subreddits you choose, works out who is asking and how badly they need it, and ranks them. You get a short list with quotes as evidence, not a dashboard of mentions.
 
-<p>
-  <img src="https://img.shields.io/badge/status-MVP%20(P0%2BP1)-0d946c?style=flat-square" alt="Status">
-  <img src="https://img.shields.io/badge/backend-FastAPI-009688?style=flat-square" alt="FastAPI">
-  <img src="https://img.shields.io/badge/frontend-Next.js%2014-000000?style=flat-square" alt="Next.js">
-  <img src="https://img.shields.io/badge/tests-12%20passing-0d946c?style=flat-square" alt="Tests">
-  <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License">
-  <img src="https://img.shields.io/badge/i18n-中文%20%2F%20EN-5b9dff?style=flat-square" alt="i18n">
-</p>
-
-<p>
-  <a href="#-quickstart">Quickstart</a> &middot;
-  <a href="#-features">Features</a> &middot;
-  <a href="#-how-it-works">How it works</a> &middot;
-  <a href="#-architecture">Architecture</a> &middot;
-  <a href="docs/API.md">API</a>
-</p>
-
-</div>
-
-<!-- Replace with a hosted screenshot once available. Local capture confirmed light+dark, zh+en. -->
 <p align="center">
-  <img src="docs/screenshot-overview.png" alt="Reddit Market Radar — Overview dashboard" width="820">
-  <br><em>Overview dashboard — Hot Leads, competitor signals, and top opportunities at a glance.</em>
+  <img src="./docs/figure-radar-scope.svg" alt="Radar scope with the four leads from the bundled demo. A salon owner struggling with WhatsApp booking scores 89.2 and lands in the Hot ring. The other three score 81.1, 77.6 and 74.8 and land in the Qualified ring. The score is 25 percent intent, 20 ICP match, 15 pain, 15 product fit, 10 urgency, and 5 each for budget, engagement and freshness." width="100%">
 </p>
 
----
+## Try it with no accounts
 
-## Why Reddit Market Radar?
-
-**Reddit is where SMBs, founders, and developers describe their problems in their own words — but finding those signals by hand doesn't scale.**
-
-Teams end up manually searching subreddits, skimming threads, and copy-pasting pain points into spreadsheets that go stale in a day. Reddit Market Radar replaces that with a continuous pipeline that **collects, classifies, scores, and explains** every relevant post — then surfaces the handful worth acting on.
-
-> **For Growth & Sales** — a ranked feed of reachable buyers with suggested outreach angles.
-> **For Product & Solutions** — clustered pain points, competitor switch signals, and ICP evidence.
-> **For DevRel** — active builders, community organizers, and AI-native developers worth engaging.
-
-**North-star metric:** *Qualified Opportunities actioned by the team each week* — not scraped volume.
-
-## ✨ Features
-
-<table>
-<tr>
-<td width="33%" valign="top">
-
-### 🎯 Explainable scoring
-Every item gets a 0–100 **Opportunity Score** across 8 weighted dimensions. Weights are configurable and every sub-score is persisted — no black boxes.
-
-</td>
-<td width="33%" valign="top">
-
-### 🔌 Pluggable sources & LLMs
-`SourceAdapter` and `LLMProvider` abstractions isolate Reddit and the model. Runs fully on **mock data with zero credentials**, then swaps to live via env vars.
-
-</td>
-<td width="33%" valign="top">
-
-### 🧭 Analyst-grade dashboards
-Nine dashboards: opportunity feed, community & channel scoring, trends, competitor radar, active users — with an evidence-backed detail drawer.
-
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-
-### ⏱️ Continuous scanning
-Idempotent collect → dedupe → analyze → score pipeline with checkpoints, persisted scan runs, task-health monitoring, and a built-in scheduler.
-
-</td>
-<td width="33%" valign="top">
-
-### 📊 Reports & export
-Daily and weekly reports assembled from structured insights (never re-feeding raw text to the LLM), plus one-click CSV / Markdown export.
-
-</td>
-<td width="33%" valign="top">
-
-### 🌗 Polished UX
-Light theme by default with a dark toggle, and full **中文 / English** switching persisted per user — shareable via `?lang=en&theme=dark`.
-
-</td>
-</tr>
-</table>
-
-## 🚀 Quickstart
-
-No Reddit or LLM credentials required — the system boots in **mock mode** on SQLite.
+The whole system runs on bundled sample posts and a mock model. No Reddit key, no LLM key.
 
 ```bash
-# Backend — http://localhost:8000  (Swagger at /docs)
-cd apps/api
-python3.11 -m venv .venv && source .venv/bin/activate   # Python 3.10+ required
+git clone https://github.com/MavCui/Raddit-Market-Radar.git
+cd Raddit-Market-Radar/apps/api
+python3.11 -m venv .venv && source .venv/bin/activate   # Python 3.10+
 pip install -r requirements.txt
-uvicorn app.main:app --reload
+
+python demo_slice.py              # prints the four leads in the figure
+uvicorn app.main:app --reload     # API and Swagger at localhost:8000/docs
 ```
+
+For the interface, in a second terminal:
 
 ```bash
-# Frontend — http://localhost:3000
-cd apps/web
-npm install && npm run dev
+cd apps/web && npm install && npm run dev     # localhost:3000
 ```
 
-Open **http://localhost:3000** → **Radar Setup** seeds subreddits & keywords in one click → run a mock scan → explore the feed, scoring, and reports.
+Open **Radar Setup** to seed subreddits and keywords, then run a mock scan.
+
+<p align="center">
+  <img src="docs/screenshot-overview.png" alt="Overview dashboard with hot leads, competitor signals and top opportunities" width="100%">
+</p>
+
+## Why the salon owner is number one
+
+Take the top lead apart and nothing is hidden:
+
+| | Sub-score | × Weight | = Points |
+|---|---:|---:|---:|
+| Intent: asks for a system outright | 100 | 25% | 25.0 |
+| ICP: small-business owner | 100 | 20% | 20.0 |
+| Pain: double bookings, no-shows | 100 | 15% | 15.0 |
+| Product fit: booking | 100 | 15% | 15.0 |
+| Urgency | 60 | 10% | 6.0 |
+| Freshness | 80 | 5% | 4.0 |
+| Engagement | 65 | 5% | 3.3 |
+| Budget: no figure named | 20 | 5% | 1.0 |
+| **Opportunity score** | | | **89.2** |
+
+Every sub-score is stored with the post. Change a weight in **Settings**, press **Rescore**, and the feed reorders without calling the model again.
+
+Two more scores answer the neighbouring questions: **Channel Score** for which subreddits deserve your time, and **Active User Score** for who is worth knowing in them.
+
+## From post to follow-up
+
+```mermaid
+flowchart LR
+    A["Collect<br/>mock or live Reddit"] --> B["Dedupe"] --> C["Analyse<br/>schema-checked"] --> D["Score"] --> E["Feed"]
+    E --> F["Human triage"]
+    D --> G["Trends, competitors,<br/>daily and weekly reports"]
+```
+
+- **A bad answer stays local.** If the model fails on one post, the scan carries on.
+- **Scans can repeat.** Collection is idempotent and keeps checkpoints, so a restart does not create duplicates.
+- **Reports use structured insights**, never a second pass over raw text.
+- **A person makes contact.** Radar suggests an angle; it does not post or message.
+
+## Going live
+
+Copy `.env.example` to `.env`, set `SOURCE_ADAPTER=reddit` and `LLM_PROVIDER=openai-compatible`, and add your credentials. The interface does not change.
 
 <details>
-<summary><strong>Backend-only demo & tests (no frontend)</strong></summary>
+<summary><b>All live settings</b></summary>
 
 ```bash
-cd apps/api && source .venv/bin/activate
-python demo_slice.py     # end-to-end pipeline demo
-python -m pytest -q      # 12 tests
+SOURCE_ADAPTER=reddit
+REDDIT_CLIENT_ID=...          REDDIT_CLIENT_SECRET=...
+LLM_PROVIDER=openai-compatible
+LLM_API_KEY=...               LLM_BASE_URL=https://api.openai.com/v1
+DATABASE_URL=postgresql+asyncpg://medo:medo@localhost:5432/medo_radar
+SCHEDULER_ENABLED=true        SCAN_NEW_INTERVAL_MINUTES=10
 ```
 
-Real output from `demo_slice.py`:
-
-```
-=== SCAN RESULT ===
-{ "mode": "mock", "collected": 4, "new_contents": 4, "analyzed": 4, "hot_leads": 1 }
-
-=== OPPORTUNITY FEED ===
-[ 89.2 Hot Lead   ] r/smallbusiness  SMB Owner  explicit | Booking through WhatsApp is a mess...
-[ 81.1 Qualified  ] r/smallbusiness  Agency     explicit | Website agency quoted $6000...
-[ 77.6 Qualified  ] r/Entrepreneur   SMB Owner  high     | Branded app for my gym - Vagaro too expensive
-[ 74.8 Qualified  ] r/startups       Founder    high     | No CTO, need an MVP...
-```
+Live Reddit and Postgres also need `pip install async-praw asyncpg`. `/health` and `/api/status` report which mode is active.
 
 </details>
-
-## 🔍 How it works
-
-```
-Radar Project → subreddits + keywords → collect posts/comments (mock or live Reddit)
-   → dedupe → LLM analysis (schema-validated) → structured Insight
-   → explainable Opportunity Score → Feed → human triage & follow-up
-   → community / trend / competitor / active-user analytics → daily & weekly reports
-```
-
-Each content item yields a validated `Insight`: Chinese summary, persona, industry, pain point, purchase intent, competitors, budget signal, evidence quotes, suggested action, confidence, and a full score breakdown. LLM failures are isolated per-item — one bad response never aborts a scan.
-
-## 🧠 Scoring model
-
-| Score | Scope | Dimensions | Purpose |
-|-------|-------|-----------|---------|
-| **Opportunity Score** | per item | intent · ICP match · pain · MeDo fit · urgency · budget · engagement · freshness | Rank what to act on |
-| **Channel Score** | per subreddit | relevance · high-intent · persona · comment depth · recency · reachable · growth | Tier communities (A/B/C/Watchlist) |
-| **Active User Score** | per author | frequency · topic · quality · influence · engagement · recency · stated role | Surface builders & buyers |
-
-Weights live in configuration (never hard-coded in the UI). Change them in **Settings** and hit **Rescore** to recompute — no LLM re-run needed.
-
-## 🏗️ Architecture
 
 <details>
 <summary><strong>Tech stack & data flow</strong></summary>
@@ -204,55 +137,14 @@ docker-compose.yml   Postgres + Redis + API (full stack)
 
 </details>
 
-## 🔧 Going live
+## Where it stands
 
-Copy `.env.example` to `.env` and provide credentials — the API interface is identical to mock mode.
+A working MVP, with 12 passing tests on the mock path. It is a single-tenant internal tool with no login. The scheduler runs in-process, embeddings are mocked, and the `recency` and `growth` channel sub-scores are placeholders until there is history to compare against. Next: more sources, CRM export, and authentication.
 
-```bash
-SOURCE_ADAPTER=reddit
-REDDIT_CLIENT_ID=...          REDDIT_CLIENT_SECRET=...
-LLM_PROVIDER=openai-compatible
-LLM_API_KEY=...               LLM_BASE_URL=https://api.openai.com/v1
-DATABASE_URL=postgresql+asyncpg://medo:medo@localhost:5432/medo_radar
-SCHEDULER_ENABLED=true        SCAN_NEW_INTERVAL_MINUTES=10
-```
+**Documentation:** [Product](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Data model](docs/DATA_MODEL.md) · [API](docs/API.md) · [Prompts](docs/PROMPTS.md) · [Development](docs/DEVELOPMENT.md)
 
-Live Reddit/Postgres need `pip install async-praw asyncpg`. `/api/status` and `/health` report the active `source_mode` / `llm_mode`.
+Issues and pull requests are welcome. Please keep the mock path green: it is what lets anyone run this without credentials.
 
-## 📚 Documentation
-
-| Doc | Contents |
-|-----|----------|
-| [PRD](docs/PRD.md) | Product requirements & acceptance criteria |
-| [Architecture](docs/ARCHITECTURE.md) | Components, data flow, reliability |
-| [Data Model](docs/DATA_MODEL.md) | All entities & relationships |
-| [API](docs/API.md) | Endpoint reference |
-| [Prompts](docs/PROMPTS.md) | LLM analysis contract & prompts |
-| [Development](docs/DEVELOPMENT.md) | Setup, modes, testing |
-
-## 🗺️ Roadmap
-
-- [x] **P0** — collection, mock adapters, scoring, feed, triage, daily reports, task health
-- [x] **P1** — analytics dashboards, weekly reports, CSV export, semantic recall, active users, scheduler, i18n
-- [ ] **P2** — multi-source (Hacker News, GitHub, Product Hunt), CRM integration, historical trend snapshots, auth & multi-tenancy
-
-## ⚠️ Known limitations
-
-- `recency` / `growth` sub-scores are placeholders pending historical snapshots.
-- The scheduler is in-process asyncio (MVP-grade); swap for Celery Beat in production.
-- Embeddings use a deterministic mock; plug a real provider via the `Embedding` interface.
-- No frontend auth yet (single-tenant internal tool).
-
-## 🤝 Contributing
-
-```bash
-git clone https://github.com/MavCui/Raddit-Market-Radar.git
-cd Raddit-Market-Radar/apps/api && python3.11 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt && python -m pytest -q
-```
-
-Issues and PRs welcome. Please keep the mock path green — it's the contract that lets anyone run the system without credentials.
-
-## 📄 License
+## Licence
 
 [MIT](LICENSE)
