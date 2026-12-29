@@ -242,7 +242,7 @@ Live Reddit/Postgres need `pip install async-praw asyncpg`. `/api/status` and `/
 ## 🤝 Contributing
 
 ```bash
-git clone https://github.com/ZhanlinCui/Raddit-Market-Radar.git
+git clone https://github.com/MavCui/Raddit-Market-Radar.git
 cd Raddit-Market-Radar/apps/api && python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt && python -m pytest -q
 ```
